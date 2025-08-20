@@ -2,17 +2,17 @@ import { useState } from "react";
 import './App.css'
 
 export default function App() {
-  const [count, setCount] = useState("");   // For main number input
-  const [inputs, setInputs] = useState([]); // For generated inputs
+  const [count, setCount] = useState("");   
+  const [inputs, setInputs] = useState([]); 
 
   const handleCountChange = (e) => {
     const num = parseInt(e.target.value) || 0;
     setCount(e.target.value);
-    setInputs(Array(num).fill("")); // Generate inputs dynamically
+    setInputs(Array(num).fill(""));
   };
 
   const handleChange = (index, value) => {
-    const newInputs = [inputs];
+    const newInputs = [...inputs];
     newInputs[index] = value;
     setInputs(newInputs);
   };
@@ -21,7 +21,6 @@ export default function App() {
     <div>
       <h1> Input Field</h1>
       
-      {/* input to enter number */}
       <input
         type="number"
         value={count}
@@ -29,8 +28,8 @@ export default function App() {
         placeholder="Enter number of inputs"
       />
 
-      {/* Dynamic Inputs  */}
-
+      
+    
       <div >
         {inputs.map((val, index) => (
           <input
